@@ -31,6 +31,13 @@ YouTube 채널 **최신정보(@최신정보-c6h)** 채널 프로필에 연결하
 - `assets/products/` — 상품 이미지 (14종)
 - `.nojekyll` — GitHub Pages Jekyll 빌드 생략
 
+## 상품 앵커 (`#product=<slug>`)
+
+- 쇼츠 설명란·고정댓글의 링크는 `https://iehnnee.github.io/#product=<slug>` 형태로 해당 상품 카드만 자동 스크롤·강조합니다.
+- slug 규칙은 쇼츠 파이프라인 `hub_product_slug()`와 동일합니다: 소문자, 한글·영숫자 유지, 공백·탭·밑줄·슬래시·하이픈은 `-`, 그 외 제거, 연속 `-` 압축, 양끝 `-` 제거.
+- 각 카드에 `id="product-<slug>"`·`data-slug`(상품명 전체 slug)가 붙고, 정확 일치가 없으면 짧은 검색어·모델명 slug(예: `쿠쿠-crp-dhpnl0615fgw`, `필립스-hx9028-67`)를 토큰으로 대조해 찾습니다. 매칭 실패 시 일반 허브 화면으로 표시됩니다.
+- 강조 상태는 `전체` 카테고리·검색 초기화로 카드를 보이게 한 뒤, 다른 카드나 필터 칩을 누르면 해제됩니다.
+
 ## 업데이트
 
 `index.html`과 `assets/products/`를 새 내용으로 교체한 뒤 `main` 브랜치에 push하면
