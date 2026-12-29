@@ -270,7 +270,8 @@ P.forEach(p => {
   const d0 = p.direct_offers[0];
   const badges = [];
   const nav = p.naver_check || null;
-  const navDiff = nav ? p.lowest_price - nav.price : 0;
+  const navTotal = nav ? (Number(nav.price) + Number(nav.shipping_fee || 0)) : 0;
+  const navDiff = nav ? p.lowest_price - navTotal : 0;
   if (p.lowest_badge) badges.push(`<span class="mall normal">${esc(p.lowest_badge)}</span>`);
   else if (p.joint) badges.push(`<span class="mall normal">${esc(p.lowest_malls.join('·'))} ${nav ? '제휴몰 ' : ''}공동 최저 · 제품 바로가기</span>`);
   else badges.push(`<span class="mall normal">${esc(d0.mall)} ${nav ? '제휴몰 최저' : '최저'} · 제품 바로가기</span>`);
@@ -286,7 +287,7 @@ P.forEach(p => {
     const navTxt = navDiff > 0
       ? `제휴몰 최저 ${won(p.lowest_price)}보다 <b>${won(navDiff)}</b> 더 싸요.`
       : (navDiff < 0 ? `제휴몰 최저보다 ${won(-navDiff)} 비싸요.` : `제휴몰 최저와 같은 가격이에요.`);
-    helpers.unshift(`<div class="helper naver"><b>네이버 최저가 ${won(nav.price)}</b> (${esc(nav.seller)}${nav.shipping_fee === 0 ? ' · 무료배송' : ''}) · <b>제휴 아님 · 참고</b> — ${navTxt} <a class="h-link" href="${esc(nav.url)}" target="_blank" rel="noopener noreferrer">네이버 가격비교 →</a></div>`);
+    helpers.unshift(`<div class="helper naver"><b>네이버 최저가 ${won(navTotal)}</b> (${esc(nav.seller)}${nav.shipping_fee === 0 ? ' · 무료배송' : ' · 배송비 ' + won(nav.shipping_fee) + ' 포함'}) · <b>제휴 아님 · 참고</b> — ${navTxt} <a class="h-link" href="${esc(nav.url)}" target="_blank" rel="noopener noreferrer">네이버 가격비교 →</a></div>`);
   }
   if (p.extra_notes && p.extra_notes.length) {
     p.extra_notes.forEach(t => helpers.push(`<div class="helper neutral">${esc(t)}</div>`));
