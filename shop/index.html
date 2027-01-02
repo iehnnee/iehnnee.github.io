@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>실결제최저가 · 오늘의 최저가 링크 허브로 이동</title>
+<meta name="description" content="실결제최저가(@실결제최저가) 채널의 오늘의 최저가 링크 허브로 연결합니다.">
+<link rel="canonical" href="https://iehnnee.github.io/">
+<script>
+(function () {
+  // /shop/ 별칭 → 루트 허브로 이동. #product= 앵커와 쿼리 파라미터를 그대로 보존합니다.
+  try { location.replace('/' + location.search + location.hash); } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="../assets/pretendard.css">
+<style>
+:root{--ink:#191F28;--ink2:#4E5968;--ink3:#8B95A1;--line:#E5E8EB;--page:#F2F4F6;--blue:#3182F6;--blue-deep:#1B64DA;--blue-soft:#E8F3FF;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--page);}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.45;}
+a{color:inherit;text-decoration:none;}
+.shell{max-width:430px;margin:0 auto;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px;}
+.box{width:100%;background:#fff;border-radius:22px;padding:26px 20px 22px;text-align:center;box-shadow:0 1px 2px rgba(25,31,40,.04),0 6px 18px rgba(25,31,40,.05);}
+.avatar{width:52px;height:52px;margin:0 auto;border-radius:17px;background:linear-gradient(135deg,#3182F6 0%,#1B64DA 100%);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(49,130,246,.28);}
+.ch-name{margin-top:12px;font-size:15px;font-weight:800;letter-spacing:-0.3px;}
+h1{margin-top:4px;font-size:21px;font-weight:800;letter-spacing:-0.6px;line-height:1.25;}
+.sub{margin-top:8px;font-size:13px;font-weight:600;color:var(--ink2);line-height:1.5;}
+.btn{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:6px;height:50px;border-radius:14px;background:var(--blue);color:#fff;font-size:15px;font-weight:800;letter-spacing:-0.2px;box-shadow:0 5px 12px rgba(49,130,246,.24);}
+.btn:active{background:var(--blue-deep);}
+.note{margin-top:12px;font-size:11.5px;font-weight:600;color:var(--ink3);line-height:1.5;}
+</style>
+<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+</head>
+<body>
+<div class="shell">
+  <div class="box">
+    <div class="avatar">실</div>
+    <div class="ch-name">실결제최저가 · @실결제최저가</div>
+    <h1>오늘의 최저가 링크 허브로<br>이동 중입니다</h1>
+    <p class="sub">잠시 후 자동으로 연결됩니다.<br>바로 열리지 않으면 아래 버튼을 눌러 주세요.</p>
+    <a class="btn" href="/">실결제최저가 링크 허브 열기 →</a>
+    <p class="note">https://iehnnee.github.io/ · 상품별 쇼핑몰 바로가기 링크 모음</p>
+  </div>
+</div>
+</body>
+</html>
